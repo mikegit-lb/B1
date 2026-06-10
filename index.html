@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B1 English — Final Exam</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#1f2630; --muted:#5b6675;
+    --brand:#2f5fae; --brand-dark:#234a89; --accent:#e8f0ff;
+    --good:#1f9d57; --good-bg:#e6f7ee; --bad:#d23b4e; --bad-bg:#fdeaec;
+    --line:#dde3ee; --shadow:0 2px 14px rgba(31,38,48,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:90px}
+  header{background:linear-gradient(135deg,var(--brand),var(--brand-dark));color:#fff;
+    padding:28px 20px;box-shadow:var(--shadow)}
+  header .wrap{max-width:880px;margin:0 auto}
+  header h1{margin:0 0 4px;font-size:1.7rem}
+  header p{margin:0;opacity:.92;font-size:.95rem}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  .meta{background:var(--card);border-radius:14px;box-shadow:var(--shadow);
+    padding:18px;margin:22px auto;display:flex;gap:14px;flex-wrap:wrap;align-items:end}
+  .meta label{font-size:.8rem;color:var(--muted);display:block;margin-bottom:4px;font-weight:600}
+  .meta input{padding:9px 12px;border:1px solid var(--line);border-radius:9px;font-size:1rem;min-width:200px}
+  section{background:var(--card);border-radius:16px;box-shadow:var(--shadow);
+    padding:24px;margin:22px auto}
+  section h2{margin:0 0 4px;font-size:1.25rem;color:var(--brand-dark);
+    display:flex;align-items:center;gap:10px}
+  .badge{background:var(--accent);color:var(--brand-dark);font-size:.72rem;font-weight:700;
+    padding:3px 10px;border-radius:20px;letter-spacing:.3px}
+  .hint{color:var(--muted);font-size:.9rem;margin:6px 0 18px}
+  .passage{background:#fbfcff;border:1px solid var(--line);border-left:4px solid var(--brand);
+    border-radius:10px;padding:16px 18px;margin-bottom:20px}
+  .passage h3{margin:0 0 8px;font-size:1.05rem}
+  .q{padding:14px 0;border-top:1px dashed var(--line)}
+  .q:first-of-type{border-top:none}
+  .q .stem{font-weight:600;margin-bottom:8px}
+  .q .stem .num{color:var(--brand);margin-right:6px}
+  .opts{display:flex;flex-direction:column;gap:6px}
+  .opts label{display:flex;gap:9px;align-items:flex-start;padding:7px 11px;border:1px solid var(--line);
+    border-radius:9px;cursor:pointer;transition:.15s;background:#fff}
+  .opts label:hover{background:var(--accent)}
+  .opts input{margin-top:4px}
+  input[type=text]{padding:8px 11px;border:1px solid var(--line);border-radius:8px;font-size:1rem;min-width:140px}
+  .inline-q{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0;border-top:1px dashed var(--line)}
+  .inline-q:first-child{border-top:none}
+  .inline-q .num{color:var(--brand);font-weight:700;min-width:26px}
+  .cue{color:var(--muted);font-style:italic}
+  table.match{width:100%;border-collapse:collapse}
+  table.match td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+  table.match select{padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:.95rem;width:100%}
+  .word{font-weight:700;color:var(--brand-dark)}
+  .defs{background:#fbfcff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:.92rem}
+  .defs b{color:var(--brand-dark)}
+  .feedback{font-size:.85rem;margin-top:5px;display:none}
+  .correct .feedback{display:block;color:var(--good)}
+  .wrong .feedback{display:block;color:var(--bad)}
+  .correct input[type=text],.correct select{background:var(--good-bg);border-color:var(--good)}
+  .wrong input[type=text],.wrong select{background:var(--bad-bg);border-color:var(--bad)}
+  .correct>.opts label.chosen{background:var(--good-bg);border-color:var(--good)}
+  .wrong>.opts label.chosen{background:var(--bad-bg);border-color:var(--bad)}
+  .opts label.answer{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
+  .bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);
+    box-shadow:0 -2px 14px rgba(31,38,48,.08);padding:12px 20px;display:flex;gap:10px;
+    align-items:center;justify-content:center;flex-wrap:wrap;z-index:50}
+  button{font-size:.95rem;font-weight:600;border:none;border-radius:10px;padding:11px 18px;cursor:pointer;transition:.15s}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-dark)}
+  .btn-ghost{background:var(--accent);color:var(--brand-dark)}
+  .btn-ghost:hover{background:#d8e6ff}
+  .btn-soft{background:#eef1f6;color:var(--ink)}
+  .btn-soft:hover{background:#e2e7ef}
+  #score{font-weight:700;color:var(--brand-dark)}
+  .scorebox{display:none;background:linear-gradient(135deg,var(--brand),var(--brand-dark));color:#fff;
+    border-radius:16px;padding:22px;margin:22px auto;text-align:center}
+  .scorebox.show{display:block}
+  .scorebox .big{font-size:2.4rem;font-weight:800;margin:6px 0}
+  .scorebox .sub{opacity:.9}
+  .saved-note{font-size:.82rem;color:var(--good);margin-left:6px}
+  @media(max-width:600px){.meta input{min-width:140px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>English Final Exam — Level B1</h1>
+    <p>Reading Comprehension · Vocabulary · Grammar (Perfect Tenses) &nbsp;|&nbsp; Total: 55 points</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="meta">
+    <div><label>Student name</label><input id="stuName" type="text" placeholder="Your name"></div>
+    <div><label>Date</label><input id="stuDate" type="text" placeholder="dd / mm / yyyy"></div>
+    <div><label>Class</label><input id="stuClass" type="text" placeholder="e.g. B1-A"></div>
+    <span id="savedNote" class="saved-note"></span>
+  </div>
+
+  <div id="scorebox" class="scorebox">
+    <div class="sub">Your result</div>
+    <div class="big"><span id="scNum">0</span> / 55</div>
+    <div class="sub" id="scPct">0%</div>
+    <div class="sub" id="scBreak" style="margin-top:10px;font-size:.9rem"></div>
+  </div>
+
+  <!-- ============ PART 1: READING ============ -->
+  <section id="reading">
+    <h2><span class="badge">PART 1</span> Reading Comprehension</h2>
+    <p class="hint">Read the text and answer the 15 questions. (15 points · 1 each)</p>
+
+    <div class="passage">
+      <h3>Why We All Need a Good Night's Sleep</h3>
+      <p>Most people know that sleep is important, but many of us still do not get enough of it. Doctors say that adults need between seven and nine hours of sleep every night, yet a large number of people sleep far less. Some stay awake because of work or study, while others spend hours looking at their phones before going to bed. Whatever the reason, the result is the same: they wake up tired and find it difficult to concentrate during the day.</p>
+      <p>Sleep does much more than simply give us energy. While we are sleeping, the brain is busy organising the information we have collected during the day. It decides what to remember and what to forget. This is why students who sleep well usually do better in exams than those who study all night. Their brains have had time to store what they learned. Sleep also helps the body repair itself. Muscles grow, and the immune system becomes stronger, which means we are less likely to catch a cold or other illnesses.</p>
+      <p>Not sleeping enough can be dangerous, too. Tired drivers cause thousands of accidents every year because they cannot react quickly. People who regularly sleep badly are also more likely to feel stressed, anxious, or sad. Over many years, poor sleep has even been linked to serious health problems such as heart disease.</p>
+      <p>The good news is that small changes can make a big difference. Experts suggest going to bed at the same time every night, keeping the bedroom dark and cool, and avoiding coffee in the evening. Putting away phones and computers an hour before bed also helps the brain relax. If you have tried these tips and still cannot sleep, it may be a good idea to talk to a doctor. After all, good sleep is not a luxury — it is something everybody needs.</p>
+    </div>
+
+    <div class="q" data-key="C">
+      <div class="stem"><span class="num">1.</span> How many hours of sleep do doctors recommend for adults?</div>
+      <div class="opts">
+        <label><input type="radio" name="q1" value="A">Five to six hours</label>
+        <label><input type="radio" name="q1" value="B">Six to seven hours</label>
+        <label><input type="radio" name="q1" value="C">Seven to nine hours</label>
+        <label><input type="radio" name="q1" value="D">Nine to ten hours</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-key="B">
+      <div class="stem"><span class="num">2.</span> According to the text, why do some people sleep too little?</div>
+      <div class="opts">
+        <label><input type="radio" name="q2" value="A">They are never tired.</label>
+        <label><input type="radio" name="q2" value="B">They work, study, or use their phones late.</label>
+        <label><input type="radio" name="q2" value="C">They wake up too early on purpose.</label>
+        <label><input type="radio" name="q2" value="D">Their bedrooms are too cool.</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-key="T">
+      <div class="stem"><span class="num">3.</span> <b>True or False:</b> Sleep only gives us energy and does nothing else.</div>
+      <div class="opts">
+        <label><input type="radio" name="q3" value="T">True</label>
+        <label><input type="radio" name="q3" value="F">False</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-key="B">
+      <div class="stem"><span class="num">4.</span> What does the brain do while we sleep?</div>
+      <div class="opts">
+        <label><input type="radio" name="q4" value="A">It stops working completely.</label>
+        <label><input type="radio" name="q4" value="B">It organises information and decides what to remember.</label>
+        <label><input type="radio" name="q4" value="C">It collects new information from outside.</label>
+        <label><input type="radio" name="q4" value="D">It forgets everything from the day.</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-key="A">
+      <div class="stem"><span class="num">5.</span> Why do students who sleep well often do better in exams?</div>
+      <div class="opts">
+        <label><input type="radio" name="q5" value="A">Their brains have had time to store what they learned.</label>
+        <label><input type="radio" name="q5" value="B">They study all night before the test.</label>
+        <label><input type="radio" name="q5" value="C">They never need to revise.</label>
+        <label><input type="radio" name="q5" value="D">They drink more coffee.</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-key="T">
+      <div class="stem"><span class="num">6.</span> <b>True or False:</b> Sleep helps the body repair muscles and strengthen the immune system.</div>
+      <div class="opts">
+        <label><input type="radio" name="q6" value="T">True</label>
+        <label><input type="radio" name="q6" value="F">False</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-key="C">
+      <div class="stem"><span class="num">7.</span> A stronger immune system means we are less likely to…</div>
+      <div class="opts">
+        <label><input type="radio" name="q7" value="A">grow taller.</label>
+        <label><input type="radio" name="q7" value="B">feel hungry.</label>
+        <label><input type="radio" name="q7" value="C">catch a cold or other illnesses.</label>
+        <label><input type="radio" name="q7" value="D">need to sleep.</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-key="B">
+      <div class="stem"><span class="num">8.</span> Why are tired drivers dangerous?</div>
+      <div class="opts">
+        <label><input type="radio" name="q8" value="A">They drive too slowly.</label>
+        <label><input type="radio" name="q8" value="B">They cannot react quickly.</label>
+        <label><input type="radio" name="q8" value="C">They never use their phones.</label>
+        <label><input type="radio" name="q8" value="D">They sleep while driving on purpose.</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-key="C">
+      <div class="stem"><span class="num">9.</span> People who regularly sleep badly are more likely to feel…</div>
+      <div class="opts">
+        <label><input type="radio" name="q9" value="A">happy and calm.</label>
+        <label><input type="radio" name="q9" value="B">strong and healthy.</label>
+        <label><input type="radio" name="q9" value="C">stressed, anxious, or sad.</label>
+        <label><input type="radio" name="q9" value="D">hungry and thirsty.</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-key="T">
+      <div class="stem"><span class="num">10.</span> <b>True or False:</b> Poor sleep over many years has been linked to heart disease.</div>
+      <div class="opts">
+        <label><input type="radio" name="q10" value="T">True</label>
+        <label><input type="radio" name="q10" value="F">False</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-key="A">
+      <div class="stem"><span class="num">11.</span> Which of these is <b>NOT</b> a tip given by the experts?</div>
+      <div class="opts">
+        <label><input type="radio" name="q11" value="A">Drink coffee in the evening.</label>
+        <label><input type="radio" name="q11" value="B">Go to bed at the same time every night.</label>
+        <label><input type="radio" name="q11" value="C">Keep the bedroom dark and cool.</label>
+        <label><input type="radio" name="q11" value="D">Put away phones before bed.</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-key="B">
+      <div class="stem"><span class="num">12.</span> Putting away phones and computers before bed helps because it…</div>
+      <div class="opts">
+        <label><input type="radio" name="q12" value="A">makes the room warmer.</label>
+        <label><input type="radio" name="q12" value="B">helps the brain relax.</label>
+        <label><input type="radio" name="q12" value="C">gives the body more energy.</label>
+        <label><input type="radio" name="q12" value="D">keeps the bedroom bright.</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-key="C">
+      <div class="stem"><span class="num">13.</span> What does the writer suggest if the tips do not work?</div>
+      <div class="opts">
+        <label><input type="radio" name="q13" value="A">Sleep less.</label>
+        <label><input type="radio" name="q13" value="B">Drink more coffee.</label>
+        <label><input type="radio" name="q13" value="C">Talk to a doctor.</label>
+        <label><input type="radio" name="q13" value="D">Buy a new phone.</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-key="B">
+      <div class="stem"><span class="num">14.</span> In the last sentence, the writer says good sleep is "not a luxury." This means sleep is…</div>
+      <div class="opts">
+        <label><input type="radio" name="q14" value="A">only for rich people.</label>
+        <label><input type="radio" name="q14" value="B">a real need for everyone.</label>
+        <label><input type="radio" name="q14" value="C">not very important.</label>
+        <label><input type="radio" name="q14" value="D">a waste of time.</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+
+    <div class="q" data-key="D">
+      <div class="stem"><span class="num">15.</span> What is the main idea of the whole text?</div>
+      <div class="opts">
+        <label><input type="radio" name="q15" value="A">Phones are bad for students.</label>
+        <label><input type="radio" name="q15" value="B">Doctors do not understand sleep.</label>
+        <label><input type="radio" name="q15" value="C">Coffee causes accidents.</label>
+        <label><input type="radio" name="q15" value="D">Good sleep is important for health, and we can improve it.</label>
+      </div>
+      <div class="feedback"></div>
+    </div>
+  </section>
+
+  <!-- ============ PART 2: VOCABULARY ============ -->
+  <section id="vocab">
+    <h2><span class="badge">PART 2</span> Vocabulary</h2>
+    <p class="hint">25 essential B1 words across three activities. (25 points · 1 each)</p>
+
+    <h3 style="color:var(--brand-dark)">Activity A — Match the word to its meaning</h3>
+    <p class="hint">Choose the correct definition for each word. (10 points)</p>
+    <table class="match">
+      <tr><td class="word">1. achieve</td><td>
+        <select data-key="3">
+          <option value="">— choose —</option>
+          <option value="1">to ask for help politely</option>
+          <option value="2">to travel a long way</option>
+          <option value="3">to succeed in doing something after trying</option>
+          <option value="4">to forget something important</option>
+        </select></td></tr>
+      <tr><td class="word">2. borrow</td><td>
+        <select data-key="2">
+          <option value="">— choose —</option>
+          <option value="1">to give money to a bank</option>
+          <option value="2">to take and use something that you will give back</option>
+          <option value="3">to buy something new</option>
+          <option value="4">to lose something forever</option>
+        </select></td></tr>
+      <tr><td class="word">3. complain</td><td>
+        <select data-key="4">
+          <option value="">— choose —</option>
+          <option value="1">to say thank you</option>
+          <option value="2">to agree with everyone</option>
+          <option value="3">to laugh loudly</option>
+          <option value="4">to say you are not happy about something</option>
+        </select></td></tr>
+      <tr><td class="word">4. improve</td><td>
+        <select data-key="1">
+          <option value="">— choose —</option>
+          <option value="1">to become better or make something better</option>
+          <option value="2">to become worse</option>
+          <option value="3">to stay the same</option>
+          <option value="4">to stop completely</option>
+        </select></td></tr>
+      <tr><td class="word">5. polite</td><td>
+        <select data-key="3">
+          <option value="">— choose —</option>
+          <option value="1">very tired</option>
+          <option value="2">extremely rich</option>
+          <option value="3">behaving in a kind and respectful way</option>
+          <option value="4">very fast</option>
+        </select></td></tr>
+      <tr><td class="word">6. realise</td><td>
+        <select data-key="2">
+          <option value="">— choose —</option>
+          <option value="1">to build a house</option>
+          <option value="2">to suddenly understand something</option>
+          <option value="3">to fall asleep</option>
+          <option value="4">to break a rule</option>
+        </select></td></tr>
+      <tr><td class="word">7. suitable</td><td>
+        <select data-key="4">
+          <option value="">— choose —</option>
+          <option value="1">very expensive</option>
+          <option value="2">completely empty</option>
+          <option value="3">far away</option>
+          <option value="4">right or correct for a situation</option>
+        </select></td></tr>
+      <tr><td class="word">8. afford</td><td>
+        <select data-key="1">
+          <option value="">— choose —</option>
+          <option value="1">to have enough money to pay for something</option>
+          <option value="2">to drive a car</option>
+          <option value="3">to feel afraid</option>
+          <option value="4">to write a letter</option>
+        </select></td></tr>
+      <tr><td class="word">9. reliable</td><td>
+        <select data-key="3">
+          <option value="">— choose —</option>
+          <option value="1">very colourful</option>
+          <option value="2">always late</option>
+          <option value="3">that you can trust or depend on</option>
+          <option value="4">very young</option>
+        </select></td></tr>
+      <tr><td class="word">10. avoid</td><td>
+        <select data-key="2">
+          <option value="">— choose —</option>
+          <option value="1">to meet a friend</option>
+          <option value="2">to stay away from something</option>
+          <option value="3">to enjoy a party</option>
+          <option value="4">to repeat a word</option>
+        </select></td></tr>
+    </table>
+
+    <h3 style="color:var(--brand-dark);margin-top:24px">Activity B — Complete the sentence</h3>
+    <p class="hint">Type the correct word in each gap. Use the words in the box. (8 points)</p>
+    <div class="defs">
+      <b>Word box:</b> advice · opportunity · environment · manage · schedule · responsible · recommend · experience
+    </div>
+    <div class="inline-q" data-key="advice">
+      <span class="num">11.</span><span>Can you give me some</span>
+      <input type="text" autocomplete="off" spellcheck="false">
+      <span>about which course to choose?</span>
+    </div>
+    <div class="inline-q" data-key="opportunity">
+      <span class="num">12.</span><span>Studying abroad is a wonderful</span>
+      <input type="text" autocomplete="off" spellcheck="false">
+      <span>to learn a new language.</span>
+    </div>
+    <div class="inline-q" data-key="environment">
+      <span class="num">13.</span><span>We should protect the</span>
+      <input type="text" autocomplete="off" spellcheck="false">
+      <span>by using less plastic.</span>
+    </div>
+    <div class="inline-q" data-key="manage">
+      <span class="num">14.</span><span>I don't know how she can</span>
+      <input type="text" autocomplete="off" spellcheck="false">
+      <span>to work and study at the same time.</span>
+    </div>
+    <div class="inline-q" data-key="schedule">
+      <span class="num">15.</span><span>My daily</span>
+      <input type="text" autocomplete="off" spellcheck="false">
+      <span>is very busy, so I plan everything in advance.</span>
+    </div>
+    <div class="inline-q" data-key="responsible">
+      <span class="num">16.</span><span>A good leader is</span>
+      <input type="text" autocomplete="off" spellcheck="false">
+      <span>for the whole team.</span>
+    </div>
+    <div class="inline-q" data-key="recommend">
+      <span class="num">17.</span><span>I would</span>
+      <input type="text" autocomplete="off" spellcheck="false">
+      <span>this restaurant to all my friends.</span>
+    </div>
+    <div class="inline-q" data-key="experience">
+      <span class="num">18.</span><span>She has a lot of</span>
+      <input type="text" autocomplete="off" spellcheck="false">
+      <span>working with children.</span>
+    </div>
+
+    <h3 style="color:var(--brand-dark);margin-top:24px">Activity C — Word formation</h3>
+    <p class="hint">Change the word in CAPITALS to make the correct form for the gap. (7 points)</p>
+    <div class="inline-q" data-key="decision">
+      <span class="num">19.</span><span>It was a difficult</span>
+      <input type="text" autocomplete="off" spellcheck="false">
+      <span>to make. <span class="cue">(DECIDE)</span></span>
+    </div>
+    <div class="inline-q" data-key="dangerous">
+      <span class="num">20.</span><span>Driving when you are tired is very</span>
+      <input type="text" autocomplete="off" spellcheck="false">
+      <span>. <span class="cue">(DANGER)</span></span>
+    </div>
+    <div class="inline-q" data-key="successful">
+      <span class="num">21.</span><span>After years of hard work, she became a</span>
+      <input type="text" autocomplete="off" spellcheck="false">
+      <span>writer. <span class="cue">(SUCCESS)</span></span>
+    </div>
+    <div class="inline-q" data-key="friendly">
+      <span class="num">22.</span><span>Our new neighbours are very</span>
+      <input type="text" autocomplete="off" spellcheck="false">
+      <span>and kind. <span class="cue">(FRIEND)</span></span>
+    </div>
+    <div class="inline-q" data-key="information">
+      <span class="num">23.</span><span>The website gives a lot of useful</span>
+      <input type="text" autocomplete="off" spellcheck="false">
+      <span>. <span class="cue">(INFORM)</span></span>
+    </div>
+    <div class="inline-q" data-key="carefully">
+      <span class="num">24.</span><span>Please read the question</span>
+      <input type="text" autocomplete="off" spellcheck="false">
+      <span>before you answer. <span class="cue">(CARE)</span></span>
+    </div>
+    <div class="inline-q" data-key="health,healthy">
+      <span class="num">25.</span><span>Eating vegetables every day keeps you</span>
+      <input type="text" autocomplete="off" spellcheck="false">
+      <span>. <span class="cue">(HEALTH)</span></span>
+    </div>
+  </section>
+
+  <!-- ============ PART 3: GRAMMAR ============ -->
+  <section id="grammar">
+    <h2><span class="badge">PART 3</span> Grammar — Perfect Tenses</h2>
+    <p class="hint">Fill in each gap with the correct perfect form of the verb in brackets
+      (present perfect, present perfect continuous, past perfect, past perfect continuous, or future perfect).
+      (15 points · 1 each)</p>
+
+    <div class="inline-q" data-key="have lived,'ve lived">
+      <span class="num">1.</span><span>I</span><input type="text" autocomplete="off" spellcheck="false">
+      <span>in this city since 2015. <span class="cue">(live)</span></span>
+    </div>
+    <div class="inline-q" data-key="has finished,'s finished">
+      <span class="num">2.</span><span>She</span><input type="text" autocomplete="off" spellcheck="false">
+      <span>her homework, so she can relax now. <span class="cue">(finish)</span></span>
+    </div>
+    <div class="inline-q" data-key="have you ever been,have you ever gone">
+      <span class="num">3.</span><span></span><input type="text" autocomplete="off" spellcheck="false">
+      <span>to Japan? <span class="cue">(you / ever / be)</span></span>
+    </div>
+    <div class="inline-q" data-key="had already left,had left">
+      <span class="num">4.</span><span>When we arrived at the station, the train</span><input type="text" autocomplete="off" spellcheck="false">
+      <span>. <span class="cue">(already / leave)</span></span>
+    </div>
+    <div class="inline-q" data-key="have been working,'ve been working">
+      <span class="num">5.</span><span>I'm tired because I</span><input type="text" autocomplete="off" spellcheck="false">
+      <span>all morning. <span class="cue">(work)</span></span>
+    </div>
+    <div class="inline-q" data-key="haven't seen,have not seen">
+      <span class="num">6.</span><span>We</span><input type="text" autocomplete="off" spellcheck="false">
+      <span>her since last summer. <span class="cue">(not / see)</span></span>
+    </div>
+    <div class="inline-q" data-key="had been raining">
+      <span class="num">7.</span><span>The ground was wet because it</span><input type="text" autocomplete="off" spellcheck="false">
+      <span>all night. <span class="cue">(rain)</span></span>
+    </div>
+    <div class="inline-q" data-key="will have finished,'ll have finished">
+      <span class="num">8.</span><span>By next Friday, I</span><input type="text" autocomplete="off" spellcheck="false">
+      <span>the whole project. <span class="cue">(finish)</span></span>
+    </div>
+    <div class="inline-q" data-key="has just arrived,'s just arrived">
+      <span class="num">9.</span><span>The bus</span><input type="text" autocomplete="off" spellcheck="false">
+      <span>, so we don't need to wait. <span class="cue">(just / arrive)</span></span>
+    </div>
+    <div class="inline-q" data-key="have been studying,'ve been studying">
+      <span class="num">10.</span><span>How long</span><input type="text" autocomplete="off" spellcheck="false">
+      <span>English? <span class="cue">(you / study)</span></span>
+    </div>
+    <div class="inline-q" data-key="had never eaten,had never tried">
+      <span class="num">11.</span><span>Before that trip, I</span><input type="text" autocomplete="off" spellcheck="false">
+      <span>Thai food. <span class="cue">(never / eat)</span></span>
+    </div>
+    <div class="inline-q" data-key="has broken,'s broken">
+      <span class="num">12.</span><span>Look! Someone</span><input type="text" autocomplete="off" spellcheck="false">
+      <span>the window. <span class="cue">(break)</span></span>
+    </div>
+    <div class="inline-q" data-key="have already eaten,'ve already eaten,have already had">
+      <span class="num">13.</span><span>No thanks, I'm not hungry. I</span><input type="text" autocomplete="off" spellcheck="false">
+      <span>lunch. <span class="cue">(already / eat)</span></span>
+    </div>
+    <div class="inline-q" data-key="had been waiting">
+      <span class="num">14.</span><span>By the time the doctor came, she</span><input type="text" autocomplete="off" spellcheck="false">
+      <span>for two hours. <span class="cue">(wait)</span></span>
+    </div>
+    <div class="inline-q" data-key="will have left,'ll have left">
+      <span class="num">15.</span><span>Hurry up! By the time we get there, they</span><input type="text" autocomplete="off" spellcheck="false">
+      <span>. <span class="cue">(leave)</span></span>
+    </div>
+  </section>
+</div>
+
+<div class="bar">
+  <button class="btn-primary" onclick="checkExam()">Check answers &amp; score</button>
+  <button class="btn-ghost" onclick="saveProgress()">Save progress</button>
+  <button class="btn-soft" onclick="downloadResults()">Download results</button>
+  <button class="btn-soft" onclick="resetExam()">Reset</button>
+  <span id="score"></span>
+</div>
+
+<script>
+/* ---------- Answer normalisation ---------- */
+function norm(s){
+  return (s||"").toLowerCase().trim()
+    .replace(/’/g,"'")        // curly apostrophe -> straight
+    .replace(/\s+/g," ");          // collapse spaces
+}
+
+/* ---------- Collect all gradable items ---------- */
+function radioItems(){return [...document.querySelectorAll('.q[data-key]')];}
+function selectItems(){return [...document.querySelectorAll('select[data-key]')];}
+function textItems(){return [...document.querySelectorAll('.inline-q[data-key]')];}
+
+const TOTAL = 55;
+
+/* ---------- Check & score ---------- */
+function checkExam(){
+  let score=0, rPart=0, vPart=0, gPart=0;
+
+  // Reading (radios) — 15
+  radioItems().forEach(q=>{
+    const key=q.dataset.key;
+    const sel=q.querySelector('input[type=radio]:checked');
+    q.classList.remove('correct','wrong');
+    q.querySelectorAll('.opts label').forEach(l=>l.classList.remove('chosen','answer'));
+    const fb=q.querySelector('.feedback');
+    if(sel) sel.closest('label').classList.add('chosen');
+    if(sel && sel.value===key){q.classList.add('correct');fb.textContent='✓ Correct';score++;rPart++;}
+    else{
+      q.classList.add('wrong');
+      fb.textContent = sel ? '✗ Not correct' : '✗ No answer';
+      // highlight the right option
+      q.querySelectorAll('.opts label').forEach(l=>{
+        const inp=l.querySelector('input');
+        if(inp && inp.value===key) l.classList.add('answer');
+      });
+    }
+  });
+
+  // Vocabulary Activity A (selects) — 10
+  selectItems().forEach(s=>{
+    const ok = s.value===s.dataset.key;
+    s.parentElement.classList.remove('correct','wrong'); // td has no feedback; style select directly
+    s.classList.remove('ok','no');
+    if(ok){s.style.background='var(--good-bg)';s.style.borderColor='var(--good)';score++;vPart++;}
+    else{s.style.background='var(--bad-bg)';s.style.borderColor='var(--bad)';}
+  });
+
+  // Text gaps (vocab B+C and grammar) — 8 + 7 + 15
+  textItems().forEach(item=>{
+    const keys=item.dataset.key.split(',').map(norm);
+    const inp=item.querySelector('input[type=text]');
+    item.classList.remove('correct','wrong');
+    let fb=item.querySelector('.feedback');
+    if(!fb){fb=document.createElement('span');fb.className='feedback';fb.style.flexBasis='100%';item.appendChild(fb);}
+    const val=norm(inp.value);
+    const ok = val!=="" && keys.includes(val);
+    if(ok){
+      item.classList.add('correct');fb.textContent='✓ Correct';score++;
+      if(item.closest('#vocab')) vPart++; else gPart++;
+    }else{
+      item.classList.add('wrong');
+      fb.textContent = '✗ Answer: '+item.dataset.key.split(',')[0];
+    }
+  });
+
+  const pct=Math.round(score/TOTAL*100);
+  document.getElementById('scNum').textContent=score;
+  document.getElementById('scPct').textContent=pct+'%';
+  document.getElementById('scBreak').textContent=
+    `Reading ${rPart}/15  ·  Vocabulary ${vPart}/25  ·  Grammar ${gPart}/15`;
+  document.getElementById('scorebox').classList.add('show');
+  document.getElementById('score').textContent=`Score: ${score}/${TOTAL} (${pct}%)`;
+  window.scrollTo({top:0,behavior:'smooth'});
+  return {score,pct,rPart,vPart,gPart};
+}
+
+/* ---------- Save / load progress (localStorage) ---------- */
+const KEY='b1_final_exam_v1';
+function gather(){
+  const data={meta:{},radios:{},selects:{},texts:{}};
+  data.meta.name=document.getElementById('stuName').value;
+  data.meta.date=document.getElementById('stuDate').value;
+  data.meta.class=document.getElementById('stuClass').value;
+  document.querySelectorAll('input[type=radio]:checked').forEach(r=>data.radios[r.name]=r.value);
+  selectItems().forEach((s,i)=>data.selects[i]=s.value);
+  textItems().forEach((t,i)=>data.texts[i]=t.querySelector('input[type=text]').value);
+  return data;
+}
+function saveProgress(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify(gather()));
+    flash('Progress saved ✓');
+  }catch(e){ flash('Could not save in this browser'); }
+}
+function loadProgress(){
+  let raw; try{raw=localStorage.getItem(KEY);}catch(e){return;}
+  if(!raw) return;
+  try{
+    const d=JSON.parse(raw);
+    if(d.meta){stuName.value=d.meta.name||'';stuDate.value=d.meta.date||'';stuClass.value=d.meta.class||'';}
+    for(const n in d.radios){const el=document.querySelector(`input[name="${n}"][value="${d.radios[n]}"]`);if(el)el.checked=true;}
+    selectItems().forEach((s,i)=>{if(d.selects[i]!==undefined)s.value=d.selects[i];});
+    textItems().forEach((t,i)=>{if(d.texts[i]!==undefined)t.querySelector('input[type=text]').value=d.texts[i];});
+    flash('Saved progress loaded');
+  }catch(e){}
+}
+function flash(msg){
+  const n=document.getElementById('savedNote');
+  n.textContent=msg;setTimeout(()=>{n.textContent='';},2500);
+}
+
+/* ---------- Download results ---------- */
+function downloadResults(){
+  const r=checkExam();
+  const d=gather();
+  let lines=[];
+  lines.push('B1 ENGLISH FINAL EXAM — RESULTS');
+  lines.push('================================');
+  lines.push('Name:  '+(d.meta.name||'(not given)'));
+  lines.push('Date:  '+(d.meta.date||'(not given)'));
+  lines.push('Class: '+(d.meta.class||'(not given)'));
+  lines.push('');
+  lines.push(`TOTAL SCORE: ${r.score} / ${TOTAL}  (${r.pct}%)`);
+  lines.push(`  Reading:    ${r.rPart} / 15`);
+  lines.push(`  Vocabulary: ${r.vPart} / 25`);
+  lines.push(`  Grammar:    ${r.gPart} / 15`);
+  lines.push('');
+  lines.push('--- ANSWERS GIVEN ---');
+  lines.push('Reading (Q1-15):');
+  radioItems().forEach((q,i)=>{
+    const sel=q.querySelector('input[type=radio]:checked');
+    lines.push(`  ${i+1}. ${sel?sel.value:'-'}  ${q.classList.contains('correct')?'[correct]':'[wrong]'}`);
+  });
+  lines.push('Vocabulary A — matching (1-10):');
+  selectItems().forEach((s,i)=>{
+    const txt=s.options[s.selectedIndex]?s.options[s.selectedIndex].text:'-';
+    lines.push(`  ${i+1}. ${txt}`);
+  });
+  lines.push('Vocabulary B/C + Grammar (text answers):');
+  textItems().forEach((t,i)=>{
+    const v=t.querySelector('input[type=text]').value||'-';
+    lines.push(`  ${t.querySelector('.num').textContent} ${v}  ${t.classList.contains('correct')?'[correct]':'[wrong]'}`);
+  });
+  const blob=new Blob([lines.join('\n')],{type:'text/plain'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`B1_exam_results_${(d.meta.name||'student').replace(/\s+/g,'_')}.txt`;
+  a.click();URL.revokeObjectURL(a.href);
+}
+
+/* ---------- Reset ---------- */
+function resetExam(){
+  if(!confirm('Clear all answers and saved progress?'))return;
+  try{localStorage.removeItem(KEY);}catch(e){}
+  location.reload();
+}
+
+/* auto-load any saved progress, and autosave on the fly */
+window.addEventListener('load',loadProgress);
+document.addEventListener('input',()=>{try{localStorage.setItem(KEY,JSON.stringify(gather()));}catch(e){}});
+</script>
+</body>
+</html>
